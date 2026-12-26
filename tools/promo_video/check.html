@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="screens.css"><style>body{margin:0}</style><div id="a"></div>
+<script type="module">
+import {buildScreens,demo} from './screens.js';
+const q=new URLSearchParams(location.search),lang=q.get('lang');a.innerHTML=buildScreens(lang);
+document.querySelectorAll('.scr').forEach(e=>e.style.display=e.dataset.s===q.get('s')?'':'none');
+document.querySelectorAll('.caret').forEach(e=>e.style.display='none');
+const on=lang==='tr'?demo.tr.start:demo.en.start;on.forEach(i=>document.querySelector(`[data-ob=${i}]`).classList.add('on'));
+document.querySelector('.navpill').style.display='none';
+const sc=+(q.get('y')||0);document.querySelector(`[data-scroll=${q.get('s')}]`).style.transform=`translateY(${-sc}px)`;
+await document.fonts.ready;window.ready=1;
+</script>

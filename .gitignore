@@ -89,3 +89,6 @@ google-services.json
 /.externalNativeBuild/
 .cxx/
 /app/release/mapping.txt
+
+# Rendered promo videos (published on YouTube; rebuild with tools/promo_video)
+assets/video/**/*.mp4
